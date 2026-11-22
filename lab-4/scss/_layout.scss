@@ -1,0 +1,116 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.container {
+  @include m.container;
+}
+
+.section {
+  padding: v.$space-lg 0;
+
+  &__title {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    margin-bottom: v.$space-md;
+  }
+
+  &__hint {
+    color: v.$color-muted;
+  }
+}
+
+// ===== Header: Flexbox, колонка на mobile, рядок з tablet =====
+.header {
+  border-bottom: 1px solid v.$color-border;
+  padding: v.$space-md 0;
+
+  &__inner {
+    @include m.flex-stack(column, v.$space-md);
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+}
+
+// ===== Hero: Grid, текст над зображенням на mobile =====
+.hero-section {
+  background: v.$color-surface;
+  border-bottom: 1px solid v.$color-border;
+  padding: v.$space-xl 0;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-lg;
+
+  h1 {
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
+    margin: 0 0 v.$space-md;
+  }
+
+  &__text p {
+    color: v.$color-muted;
+    margin-bottom: v.$space-lg;
+  }
+
+  &__image img {
+    width: 100%;
+    border-radius: v.$radius;
+    object-fit: cover;
+  }
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+  }
+}
+
+// ===== Сітка моніторингу: 1 -> 2 -> 5 колонок =====
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+// ===== Сітка послуг: 1 -> 2 -> 4 колонки =====
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ===== Footer: Flexbox, колонка на mobile, рядок з tablet =====
+.footer {
+  background: v.$color-footer;
+  color: v.$color-white;
+  padding: v.$space-lg 0;
+
+  &__inner {
+    @include m.flex-stack(column, v.$space-lg);
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+}

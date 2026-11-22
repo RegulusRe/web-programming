@@ -1,0 +1,396 @@
+/* ===== Універсальний селектор: однакова модель розміру для всіх елементів ===== */
+* {
+  box-sizing: border-box;
+}
+
+/* ===== Селектори елементів ===== */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #14213d;
+  background: #ffffff;
+}
+
+/* Групування селекторів: однаковий стиль заголовків */
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  line-height: 1.2;
+  color: #14213d;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+p {
+  margin: 0 0 8px;
+  color: #3d4a5c;
+}
+
+a {
+  color: #1f8a4c;
+}
+
+/* ===== Класи ===== */
+.container {
+  width: 960px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.section {
+  padding: 24px 0;
+}
+
+/* контейнери з float-елементами: overflow: hidden «обгортає» їх по висоті */
+.header-inner,
+.site-footer .container {
+  overflow: hidden;
+}
+
+/* ===== Header ===== */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #d6e2ec;
+  padding: 14px 0;
+}
+
+.logo,
+.main-nav {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.main-nav {
+  float: right;
+  margin-top: 10px;
+}
+
+.logo-title {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #14213d;
+  text-decoration: none;
+}
+
+.logo-slogan {
+  font-size: 13px;
+  color: #5f6b7a;
+}
+
+/* inline-block: посилання стоять в рядок, але мають відступи */
+.nav-link {
+  display: inline-block;
+  padding: 6px 10px;
+  margin-left: 4px;
+  color: #14213d;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #1f8a4c;
+  border-bottom-color: #1f8a4c;
+}
+
+/* ===== Hero ===== */
+.hero {
+  background: linear-gradient(90deg, #f4f8fb 55%, #d9e8e0 100%);
+  border-bottom: 1px solid #d6e2ec;
+  padding: 40px 0;
+}
+
+.hero-text {
+  display: inline-block;
+  width: 560px;
+  vertical-align: middle;
+}
+
+.hero h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+/* ===== Навмисний конфлікт правил (cascade та specificity) =====
+   Три правила задають колір одному абзацу #intro-text:
+   p            -> specificity 0-0-1
+   .intro       -> specificity 0-1-0
+   #intro-text  -> specificity 1-0-0  (перемагає, бо ID найсильніший)
+   У DevTools два перші правила для color будуть перекреслені. */
+.intro {
+  color: #e53935;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+#intro-text {
+  color: #3d4a5c;
+}
+
+/* Кнопка: зміна кольору при наведенні з плавним transition */
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #1f8a4c;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.button:hover {
+  background: #146c3a;
+  transform: translateY(-2px);
+}
+
+/* Декоративний датчик: transform rotate() */
+.sensor {
+  display: inline-block;
+  width: 120px;
+  height: 200px;
+  margin-left: 140px;
+  vertical-align: middle;
+  position: relative;
+  transform: rotate(-8deg);
+}
+
+.sensor-head {
+  display: block;
+  width: 70px;
+  height: 90px;
+  margin: 0 auto;
+  border-radius: 35px 35px 30px 30px;
+  background: #2b2b2b;
+}
+
+.sensor-body {
+  display: block;
+  width: 16px;
+  height: 100px;
+  margin: 0 auto;
+  background: #9aa5b1;
+}
+
+/* ===== Картки ===== */
+.card {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 8px 12px 0;
+  padding: 14px;
+  border: 1px solid #d6e2ec;
+  border-radius: 6px;
+  background: #f4f8fb;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(20, 33, 61, 0.12);
+}
+
+.info-card {
+  width: 172px;
+  height: 120px;
+}
+
+/* Box Model + border-box: ширина 172px вже містить padding і border */
+.measure-card {
+  box-sizing: border-box;
+  border-left: 4px solid #1f8a4c;
+}
+
+.service-card {
+  width: 220px;
+  height: 130px;
+  background: #ffffff;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.service-card p {
+  font-size: 14px;
+}
+
+.card-label {
+  font-size: 12px;
+  color: #5f6b7a;
+  margin-bottom: 4px;
+}
+
+.card-value {
+  font-size: 17px;
+  font-weight: bold;
+  color: #14213d;
+}
+
+.card-note {
+  font-size: 12px;
+  color: #5f6b7a;
+}
+
+/* inline: статус займає лише ширину свого тексту */
+.status {
+  display: inline;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+
+.status-ok {
+  background: #dff3e6;
+  color: #188a45;
+}
+
+/* ===== Попередження: relative + absolute позначка ===== */
+.warning {
+  position: relative;
+  margin: 8px 0;
+  padding: 18px 18px 18px 60px;
+  border: 1px solid #e53935;
+  border-radius: 6px;
+  background: #fdecec;
+}
+
+.warning h2 {
+  color: #e53935;
+  margin-bottom: 6px;
+}
+
+.warning-badge {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e53935;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
+  line-height: 28px;
+}
+
+/* ===== Таблиця ===== */
+.measure-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.measure-table th,
+.measure-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #d6e2ec;
+  text-align: left;
+}
+
+.measure-table th {
+  background: #f4f8fb;
+}
+
+.level-high,
+.text-danger {
+  color: #e53935;
+  font-weight: bold;
+}
+
+.text-success {
+  color: #188a45;
+}
+
+/* ===== Форма ===== */
+.form-hint {
+  font-size: 14px;
+}
+
+.form-col {
+  display: inline-block;
+  width: 290px;
+  margin-right: 12px;
+  vertical-align: top;
+}
+
+.order-form .button {
+  margin-top: 14px;
+}
+
+.order-form label {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Селектори атрибутів */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d6e2ec;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+}
+
+input[required],
+select[required] {
+  border-left: 3px solid #1f8a4c;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: #263746;
+  color: #ffffff;
+  padding: 24px 0;
+}
+
+.site-footer p {
+  color: #c9d3de;
+  font-size: 13px;
+}
+
+.footer-brand,
+.footer-info {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.footer-info {
+  float: right;
+  text-align: right;
+}
+
+.footer-title {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.site-footer .footer-title {
+  color: #ffffff;
+}
+
+.footer-nav a {
+  display: inline-block;
+  margin-left: 12px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+}

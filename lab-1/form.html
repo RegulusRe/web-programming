@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Запропонувати місто — Мої 3 найкращі міста світу</title>
+</head>
+<body>
+  <header>
+    <p><a href="index.html">Мої 3 найкращі міста світу</a></p>
+    <nav>
+      <ul>
+        <li><a href="index.html">Головна</a></li>
+        <li><a href="city-lviv.html">Львів</a></li>
+        <li><a href="city-barcelona.html">Барселона</a></li>
+        <li><a href="city-tokyo.html">Токіо</a></li>
+        <li><a href="form.html">Запропонувати місто</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Запропонувати місто для наступного рейтингу</h1>
+    <p>Поля, позначені *, обов'язкові.</p>
+
+    <form action="#" method="post">
+      <fieldset>
+        <legend>Про вас</legend>
+
+        <p>
+          <label for="name">Ім'я *</label><br>
+          <input type="text" id="name" name="name" required>
+        </p>
+
+        <p>
+          <label for="email">Email *</label><br>
+          <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+        </p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Про місто</legend>
+
+        <p>
+          <label for="city">Назва міста *</label><br>
+          <input type="text" id="city" name="city" required>
+        </p>
+
+        <p>
+          <label for="country">Країна *</label><br>
+          <select id="country" name="country" required>
+            <option value="">— оберіть країну —</option>
+            <option value="ukraine">Україна</option>
+            <option value="poland">Польща</option>
+            <option value="italy">Італія</option>
+            <option value="france">Франція</option>
+            <option value="japan">Японія</option>
+            <option value="other">Інша</option>
+          </select>
+        </p>
+
+        <p>Тип пропозиції *</p>
+        <p>
+          <input type="radio" id="type-new" name="type" value="new" required>
+          <label for="type-new">Нове місто в рейтинг</label><br>
+          <input type="radio" id="type-replace" name="type" value="replace">
+          <label for="type-replace">Замінити місто з рейтингу</label>
+        </p>
+
+        <p>
+          <label for="rating">Ваша оцінка міста (1–10)</label><br>
+          <input type="number" id="rating" name="rating" min="1" max="10" value="8">
+        </p>
+
+        <p>
+          <label for="reason">Чому варто відвідати це місто? *</label><br>
+          <textarea id="reason" name="reason" rows="6" cols="50" required></textarea>
+        </p>
+
+        <p>
+          <input type="checkbox" id="visited" name="visited" value="yes">
+          <label for="visited">Я вже був(-ла) у цьому місті</label>
+        </p>
+      </fieldset>
+
+      <p>
+        <button type="submit">Надіслати пропозицію</button>
+        <button type="reset">Очистити форму</button>
+      </p>
+    </form>
+
+    <p><a href="index.html">← Повернутися на головну</a></p>
+  </main>
+
+  <footer>
+    <p>Автор: Ростислав Гасюк, студент групи КН-42</p>
+  </footer>
+</body>
+</html>

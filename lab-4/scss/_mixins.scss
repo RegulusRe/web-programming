@@ -1,0 +1,33 @@
+@use "variables" as v;
+
+// Mobile First: стилі всередині застосовуються від заданої ширини і більше
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Flex-рядок або колонка з відступом між елементами
+@mixin flex-stack($direction: column, $gap: v.$space-md) {
+  display: flex;
+  flex-direction: $direction;
+  gap: $gap;
+}
+
+@mixin container {
+  width: min(100% - v.$container-gutter, v.$container-max);
+  margin-inline: auto;
+}
+
+@mixin card {
+  padding: v.$space-md;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius;
+  background: v.$color-surface;
+}
