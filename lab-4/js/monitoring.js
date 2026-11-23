@@ -1,11 +1,5 @@
 'use strict';
 
-// ============================================================
-// Акустична варта — аналіз вимірювань шуму (Лабораторна робота №4)
-// Звіт друкується в Console браузера (F12 -> Console).
-// ============================================================
-
-// ---------- Вихідні дані ----------
 const noiseLevels = [
   42, 55, 61, 78, 83, 67, 49, 72, 91, 58, 64, 76,
   53, 47, 88, 69, 74, 82, 95, 51, 71, -1, 85, 63,
@@ -17,29 +11,14 @@ const criticalLevel = 85;
 const minValidLevel = 30;
 const maxValidLevel = 130;
 
-// ============================================================
-// 1. Перевірка коректності (використовується всіма функціями)
-// ============================================================
-
 function isValidLevel(level, min, max) {
   return Number.isFinite(level) && level >= min && level <= max;
 }
 
-// ============================================================
-// 2. Arrow Functions
-// ============================================================
-
-// один параметр — дужки можна не писати
 const statusLabel = value => `Рівень: ${value} dB`;
 
-// кілька параметрів — у дужках
 const isAbove = (value, threshold) => value > threshold;
 
-// ============================================================
-// 3. Обчислення (тільки return, без console.log)
-// ============================================================
-
-// for...of + continue: сума і кількість коректних значень
 function calculateAverage(data, min, max) {
   let sum = 0;
   let count = 0;
@@ -58,7 +37,6 @@ function calculateAverage(data, min, max) {
   return sum / count;
 }
 
-// Мінімум: стартове значення — перший коректний показник
 function findMinimum(data, min, max) {
   let result = null;
 
@@ -87,8 +65,6 @@ function findMaximum(data, min, max) {
   return result;
 }
 
-// Function Expression, записана в const.
-// До цього рядка викликати її не можна (ReferenceError).
 const countByCategory = function (data, limits) {
   const counts = { total: 0, valid: 0, invalid: 0, normal: 0, warning: 0, critical: 0 };
 
@@ -113,8 +89,6 @@ const countByCategory = function (data, limits) {
   return counts;
 };
 
-// Function Declaration: завдяки hoisting її можна викликати вище цього рядка.
-// for з індексом + break: перше критичне вимірювання.
 function findFirstCritical(data, limits) {
   for (let i = 0; i < data.length; i++) {
     const level = data[i];
@@ -126,8 +100,6 @@ function findFirstCritical(data, limits) {
   return null;
 }
 
-// while: три коректні безпечні вимірювання поспіль після першого критичного.
-// Некоректне значення або значення вище warningLevel скидає лічильник.
 function findRecovery(data, limits) {
   const firstCritical = findFirstCritical(data, limits);
 
@@ -150,13 +122,11 @@ function findRecovery(data, limits) {
       safeInRow = 0;
     }
 
-    i++; // без цього рядка цикл став би нескінченним
+    i++;
   }
   return null;
 }
 
-// do...while: перше коректне вимірювання.
-// Спочатку окремо перевіряємо порожній масив, тому перша ітерація завжди має дані.
 function findFirstValid(data, min, max) {
   if (data.length === 0) {
     return null;
@@ -173,7 +143,6 @@ function findFirstValid(data, min, max) {
   return null;
 }
 
-// Некоректні записи з позиціями (для console.error)
 function findInvalidRecords(data, min, max) {
   const invalid = [];
 
@@ -185,14 +154,9 @@ function findInvalidRecords(data, min, max) {
   return invalid;
 }
 
-// Функція, що приймає іншу функцію як аргумент (callback) і викликає її синхронно
 function analyze(data, limits, counter) {
   return counter(data, limits);
 }
-
-// ============================================================
-// 4. Представлення результату (тільки console)
-// ============================================================
 
 function formatLevel(value) {
   if (value === null) {
@@ -202,7 +166,6 @@ function formatLevel(value) {
 }
 
 function printReport(data, limits) {
-  // countByCategory передаємо без дужок — це сама функція, а не результат виклику
   const counts = analyze(data, limits, countByCategory);
   const average = calculateAverage(data, limits.min, limits.max);
   const minimum = findMinimum(data, limits.min, limits.max);
@@ -265,10 +228,6 @@ function printReport(data, limits) {
   console.groupEnd();
 }
 
-// ============================================================
-// 5. Запуск
-// ============================================================
-
 const limits = {
   min: minValidLevel,
   max: maxValidLevel,
@@ -278,7 +237,6 @@ const limits = {
 
 printReport(noiseLevels, limits);
 
-// Перевірка на окремих наборах (основний масив не змінюється)
 console.groupCollapsed('Тестові набори даних');
 
 const testSets = [

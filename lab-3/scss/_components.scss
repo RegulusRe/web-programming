@@ -1,7 +1,6 @@
 @use "variables" as v;
 @use "mixins" as m;
 
-// ===== Логотип і навігація =====
 .logo {
   text-decoration: none;
 
@@ -41,7 +40,6 @@
   }
 }
 
-// ===== Кнопка =====
 .button {
   display: inline-block;
   padding: 12px 22px;
@@ -59,7 +57,6 @@
   }
 }
 
-// ===== Картки моніторингу =====
 .info-card {
   @include m.card;
 
@@ -91,7 +88,6 @@
   }
 }
 
-// ===== Картки послуг: всередині Flexbox-колонка =====
 .service-card {
   @include m.card;
   @include m.flex-stack(column, v.$space-sm);
@@ -114,7 +110,6 @@
   }
 }
 
-// ===== Попередження =====
 .warning {
   width: 100%;
   padding: v.$space-md;
@@ -128,7 +123,6 @@
   }
 }
 
-// ===== Таблиця: прокрутка всередині контейнера, а не всієї сторінки =====
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -151,7 +145,6 @@
   }
 }
 
-// ===== Форма: 1 колонка на mobile, 2 на tablet, 2fr 1fr на desktop =====
 .form {
   display: grid;
   grid-template-columns: 1fr;
@@ -208,7 +201,6 @@
   }
 }
 
-// ===== Footer =====
 .footer {
   p {
     margin: 0;

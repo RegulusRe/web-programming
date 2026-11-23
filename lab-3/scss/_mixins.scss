@@ -1,6 +1,5 @@
 @use "variables" as v;
 
-// Mobile First: стилі всередині застосовуються від заданої ширини і більше
 @mixin respond-to($breakpoint) {
   @media (min-width: $breakpoint) {
     @content;
@@ -13,7 +12,6 @@
   align-items: center;
 }
 
-// Flex-рядок або колонка з відступом між елементами
 @mixin flex-stack($direction: column, $gap: v.$space-md) {
   display: flex;
   flex-direction: $direction;

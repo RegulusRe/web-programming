@@ -1,9 +1,7 @@
-/* ===== Універсальний селектор: однакова модель розміру для всіх елементів ===== */
 * {
   box-sizing: border-box;
 }
 
-/* ===== Селектори елементів ===== */
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -13,7 +11,6 @@ body {
   background: #ffffff;
 }
 
-/* Групування селекторів: однаковий стиль заголовків */
 h1,
 h2,
 h3 {
@@ -36,7 +33,6 @@ a {
   color: #1f8a4c;
 }
 
-/* ===== Класи ===== */
 .container {
   width: 960px;
   margin: 0 auto;
@@ -47,13 +43,11 @@ a {
   padding: 24px 0;
 }
 
-/* контейнери з float-елементами: overflow: hidden «обгортає» їх по висоті */
 .header-inner,
 .site-footer .container {
   overflow: hidden;
 }
 
-/* ===== Header ===== */
 .site-header {
   background: #ffffff;
   border-bottom: 1px solid #d6e2ec;
@@ -84,7 +78,6 @@ a {
   color: #5f6b7a;
 }
 
-/* inline-block: посилання стоять в рядок, але мають відступи */
 .nav-link {
   display: inline-block;
   padding: 6px 10px;
@@ -101,7 +94,6 @@ a {
   border-bottom-color: #1f8a4c;
 }
 
-/* ===== Hero ===== */
 .hero {
   background: linear-gradient(90deg, #f4f8fb 55%, #d9e8e0 100%);
   border-bottom: 1px solid #d6e2ec;
@@ -119,12 +111,6 @@ a {
   margin-bottom: 12px;
 }
 
-/* ===== Навмисний конфлікт правил (cascade та specificity) =====
-   Три правила задають колір одному абзацу #intro-text:
-   p            -> specificity 0-0-1
-   .intro       -> specificity 0-1-0
-   #intro-text  -> specificity 1-0-0  (перемагає, бо ID найсильніший)
-   У DevTools два перші правила для color будуть перекреслені. */
 .intro {
   color: #e53935;
   font-size: 18px;
@@ -135,7 +121,6 @@ a {
   color: #3d4a5c;
 }
 
-/* Кнопка: зміна кольору при наведенні з плавним transition */
 .button {
   display: inline-block;
   padding: 12px 22px;
@@ -155,7 +140,6 @@ a {
   transform: translateY(-2px);
 }
 
-/* Декоративний датчик: transform rotate() */
 .sensor {
   display: inline-block;
   width: 120px;
@@ -183,7 +167,6 @@ a {
   background: #9aa5b1;
 }
 
-/* ===== Картки ===== */
 .card {
   display: inline-block;
   vertical-align: top;
@@ -205,7 +188,6 @@ a {
   height: 120px;
 }
 
-/* Box Model + border-box: ширина 172px вже містить padding і border */
 .measure-card {
   box-sizing: border-box;
   border-left: 4px solid #1f8a4c;
@@ -243,7 +225,6 @@ a {
   color: #5f6b7a;
 }
 
-/* inline: статус займає лише ширину свого тексту */
 .status {
   display: inline;
   padding: 2px 8px;
@@ -256,7 +237,6 @@ a {
   color: #188a45;
 }
 
-/* ===== Попередження: relative + absolute позначка ===== */
 .warning {
   position: relative;
   margin: 8px 0;
@@ -285,7 +265,6 @@ a {
   line-height: 28px;
 }
 
-/* ===== Таблиця ===== */
 .measure-table {
   width: 100%;
   border-collapse: collapse;
@@ -313,7 +292,6 @@ a {
   color: #188a45;
 }
 
-/* ===== Форма ===== */
 .form-hint {
   font-size: 14px;
 }
@@ -336,7 +314,6 @@ a {
   font-weight: bold;
 }
 
-/* Селектори атрибутів */
 input[type="text"],
 input[type="email"],
 select,
@@ -355,7 +332,6 @@ select[required] {
   border-left: 3px solid #1f8a4c;
 }
 
-/* ===== Footer ===== */
 .site-footer {
   background: #263746;
   color: #ffffff;

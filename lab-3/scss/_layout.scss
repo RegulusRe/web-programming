@@ -18,7 +18,6 @@
   }
 }
 
-// ===== Header: Flexbox, колонка на mobile, рядок з tablet =====
 .header {
   border-bottom: 1px solid v.$color-border;
   padding: v.$space-md 0;
@@ -34,7 +33,6 @@
   }
 }
 
-// ===== Hero: Grid, текст над зображенням на mobile =====
 .hero-section {
   background: v.$color-surface;
   border-bottom: 1px solid v.$color-border;
@@ -68,7 +66,6 @@
   }
 }
 
-// ===== Сітка моніторингу: 1 -> 2 -> 5 колонок =====
 .monitoring-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -83,7 +80,6 @@
   }
 }
 
-// ===== Сітка послуг: 1 -> 2 -> 4 колонки =====
 .services-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -98,7 +94,6 @@
   }
 }
 
-// ===== Footer: Flexbox, колонка на mobile, рядок з tablet =====
 .footer {
   background: v.$color-footer;
   color: v.$color-white;
