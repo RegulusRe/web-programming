@@ -28,4 +28,4 @@ npm run dev
 
 Root Directory `lab-11`, Build Command `npm install`, Start Command `npm start`.
 
-Публічна адреса: _додати після розгортання_
+Публічна адреса: https://acoustic-watch-lab11-96gv.onrender.com

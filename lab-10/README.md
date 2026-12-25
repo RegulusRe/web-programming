@@ -33,4 +33,4 @@ New → Web Service → репозиторій `web-programming`.
 | Start Command | `npm start` |
 | Plan | Free |
 
-Публічна адреса: _додати після розгортання_
+Публічна адреса: https://acoustic-watch-lab10-n1ei.onrender.com

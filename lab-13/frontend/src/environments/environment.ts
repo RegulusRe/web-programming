@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://YOUR-API.onrender.com/api/sensors'
+  apiUrl: 'https://acoustic-watch-lab13-api-meh9.onrender.com/api/sensors'
 };
