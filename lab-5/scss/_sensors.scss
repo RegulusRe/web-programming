@@ -1,0 +1,62 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+$color-warning: #b26a00;
+$color-warning-bg: #fff3dc;
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: v.$space-md;
+}
+
+.sensor-card {
+  @include m.card;
+  @include m.flex-stack(column, v.$space-xs);
+  border-left-width: 4px;
+  background: v.$color-white;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+
+  &__level {
+    font-size: 1.2rem;
+    font-weight: bold;
+  }
+
+  &__button {
+    align-self: flex-start;
+    margin-top: v.$space-sm;
+    padding: v.$space-sm v.$space-md;
+    font-size: 0.85rem;
+  }
+
+  &.normal {
+    border-left-color: v.$color-success;
+  }
+
+  &.warning {
+    border-left-color: $color-warning;
+    background: $color-warning-bg;
+  }
+
+  &.critical {
+    border-left-color: v.$color-danger;
+    background: v.$color-danger-bg;
+  }
+}
+
+.sensor-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: v.$space-sm v.$space-lg;
+  margin: 0 0 v.$space-md;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,43 @@
+@host = http://localhost:3000
+
+### Стан
+GET {{host}}/health
+
+### Фільтр
+GET {{host}}/api/sensors?status=active&location=Львів
+
+### Сторінка
+GET {{host}}/api/sensors?page=2&limit=10
+
+### Пошук
+GET {{host}}/api/sensors/search?location=Львів&minNoise=40&page=1&limit=5
+
+### Статистика
+GET {{host}}/api/sensors/statistics/summary
+
+### За містом
+GET {{host}}/api/sensors/statistics/by-location
+
+### За статусом
+GET {{host}}/api/sensors/statistics/by-status
+
+### Низький заряд
+GET {{host}}/api/sensors/statistics/low-battery
+
+### Найбільший шум
+GET {{host}}/api/sensors/statistics/top-noise?limit=5
+
+### Створити
+POST {{host}}/api/sensors
+Content-Type: application/json
+
+{ "name": "Demo-test", "location": "Львів", "batteryLevel": 50, "noiseLevel": 45 }
+
+### Оновити (підставити _id)
+PATCH {{host}}/api/sensors/ID
+Content-Type: application/json
+
+{ "batteryLevel": 75 }
+
+### Видалити (підставити _id)
+DELETE {{host}}/api/sensors/ID

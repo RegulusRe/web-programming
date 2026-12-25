@@ -1,0 +1,34 @@
+@host = http://localhost:3000
+
+### Список
+GET {{host}}/api/sensors
+
+### Фільтри
+GET {{host}}/api/sensors?status=active&district=Сихівський
+
+### Статистика
+GET {{host}}/api/sensors/stats
+
+### Створити
+POST {{host}}/api/sensors
+Content-Type: application/json
+
+{ "name": "Сенсор Парк", "district": "Галицький", "noiseLevel": 54, "status": "active" }
+
+### Оновити
+PUT {{host}}/api/sensors/6
+Content-Type: application/json
+
+{ "name": "Сенсор Парк Оновлений", "district": "Личаківський", "noiseLevel": 63, "status": "inactive" }
+
+### Видалити
+DELETE {{host}}/api/sensors/6
+
+### Некоректний рівень шуму
+POST {{host}}/api/sensors
+Content-Type: application/json
+
+{ "name": "Помилка", "district": "Галицький", "noiseLevel": 150, "status": "active" }
+
+### Некоректний id
+GET {{host}}/api/sensors/abc

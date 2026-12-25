@@ -1,0 +1,228 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.logo {
+  text-decoration: none;
+
+  &__title {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: v.$color-text;
+  }
+
+  &__slogan {
+    font-size: 0.85rem;
+    color: v.$color-muted;
+  }
+}
+
+.nav {
+  @include m.flex-stack(column, v.$space-sm);
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: v.$space-md;
+  }
+
+  &__link {
+    color: v.$color-text;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.3s, border-color 0.3s;
+
+    &:hover,
+    &--active {
+      color: v.$color-primary;
+      border-bottom-color: v.$color-primary;
+    }
+  }
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: none;
+  border-radius: v.$radius;
+  background: v.$color-primary;
+  color: v.$color-white;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background: v.$color-primary-dark;
+  }
+}
+
+.info-card {
+  @include m.card;
+
+  &__label {
+    font-size: 0.8rem;
+    color: v.$color-muted;
+  }
+
+  &__value {
+    font-size: 1.1rem;
+    font-weight: bold;
+  }
+
+  &__note {
+    font-size: 0.8rem;
+    color: v.$color-muted;
+  }
+}
+
+.status {
+  display: inline-block;
+  padding: 2px v.$space-sm;
+  border-radius: v.$radius;
+  font-size: 0.8rem;
+
+  &--ok {
+    background: v.$color-success-bg;
+    color: v.$color-success;
+  }
+}
+
+.service-card {
+  @include m.card;
+  @include m.flex-stack(column, v.$space-sm);
+  background: v.$color-white;
+
+  &__title {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  &__text {
+    flex-grow: 1;
+    color: v.$color-muted;
+    font-size: 0.9rem;
+  }
+
+  &__link {
+    font-weight: bold;
+    text-decoration: none;
+  }
+}
+
+.warning {
+  width: 100%;
+  padding: v.$space-md;
+  border: 1px solid v.$color-danger;
+  border-radius: v.$radius;
+  background: v.$color-danger-bg;
+
+  h2 {
+    margin-top: 0;
+    color: v.$color-danger;
+  }
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+    min-width: v.$table-min-width;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: v.$space-sm 10px;
+    border-bottom: 1px solid v.$color-border;
+    text-align: left;
+  }
+
+  th {
+    background: v.$color-surface;
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  &__fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$space-md;
+
+    @include m.respond-to(v.$bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__field,
+  &__description {
+    @include m.flex-stack(column, v.$space-xs);
+  }
+
+  &__description {
+    @include m.respond-to(v.$bp-tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  label {
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: v.$space-sm 10px;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius;
+  }
+
+  &__submit {
+    align-self: flex-start;
+    margin-top: v.$space-sm;
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+
+    &__description {
+      grid-column: auto;
+    }
+  }
+}
+
+.footer {
+  p {
+    margin: 0;
+    color: #c9d3de;
+    font-size: 0.85rem;
+  }
+
+  &__title {
+    font-weight: bold;
+  }
+
+  &__nav {
+    @include m.flex-stack(column, v.$space-sm);
+
+    @include m.respond-to(v.$bp-tablet) {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: v.$color-white;
+      text-decoration: none;
+    }
+  }
+}

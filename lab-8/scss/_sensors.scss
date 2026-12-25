@@ -1,0 +1,38 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.sensors__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: v.$space-md;
+}
+
+.sensor-card {
+  @include m.card;
+  @include m.flex-stack(column, v.$space-xs);
+  border-left-width: 4px;
+  background: v.$color-white;
+
+  h3,
+  p {
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+
+  &--active {
+    border-left-color: v.$color-success;
+  }
+
+  &--inactive {
+    border-left-color: v.$color-muted;
+    background: v.$color-surface;
+    color: v.$color-muted;
+  }
+}
+
+.sensors__message {
+  color: v.$color-muted;
+}

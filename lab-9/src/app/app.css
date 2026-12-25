@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #14213d;
+}
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 20px 40px;
+}
+
+h1 {
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  margin-top: 0;
+  color: #5f6b7a;
+}
+
+.sensor-form {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #d6e2ec;
+  border-radius: 6px;
+  background: #f4f8fb;
+}
+
+.sensor-form h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.sensor-form input {
+  padding: 10px 12px;
+  border: 1px solid #b8c6d2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.error {
+  margin: 0;
+  color: #c62828;
+}
+
+button {
+  justify-self: start;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #1f8a4c;
+  color: white;
+  cursor: pointer;
+}
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.sensor-card {
+  padding: 18px;
+  border: 1px solid #d6e2ec;
+  border-left: 4px solid #1f8a4c;
+  border-radius: 6px;
+  background: white;
+}
+
+.sensor-card h3 {
+  margin-top: 0;
+}
+
+.sensor-card.inactive {
+  border-left-color: #5f6b7a;
+  background: #eef2f5;
+  opacity: 0.65;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.delete-button {
+  background: #c62828;
+}
